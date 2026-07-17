@@ -33,30 +33,6 @@ const descriptionElement = document.getElementById('description');
         errorElement.textContent = 'Error: ' + error.message;
     }
 }
-    
-    try {
-        errorElement.textContent = '';
-        cityNameElement.textContent = 'Fetching data...';
-        temperatureElement.textContent = '';
-        descriptionElement.textContent = '';
-        
-        const response = await fetch(url);
-        
-        if (!response.ok) {
-            throw new Error('City not found');
-        }
-        
-        const data = await response.json();
-        displayWeather(data);
-        
-    } catch (error) {
-        console.error(error);
-        cityNameElement.textContent = '';
-        temperatureElement.textContent = '';
-        descriptionElement.textContent = '';
-        errorElement.textContent = error.message;
-    }
-}
 
 function displayWeather(data) {
     cityNameElement.textContent = data.name;
